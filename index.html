@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class of 2027 Senior Trip Fund</title>
+<meta name="description" content="Track the Class of 2027 senior trip fundraising toward our $35,000 goal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --panel:#ffffff; --ink:#14232e; --muted:#5b6b77; --line:#d6dee4;
+  --glass:#e7edf1; --mercury:#e8432f; --mercury-2:#ff7a45; --gold:#c98a00; --good:#1f8a5b;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#0f171d; --panel:#16222b; --ink:#e8eef2; --muted:#93a4b0; --line:#2a3a46;
+  --glass:#1f2e39; --mercury:#ff5a43; --mercury-2:#ff9a5c; --gold:#f2b632; --good:#45c08a; color-scheme:dark } }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:32px 16px 48px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0}
+h2{font-family:var(--display);font-weight:500;font-size:19px;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;align-items:start}
+@media (max-width:720px){ .main{grid-template-columns:1fr} }
+.thermo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gauge{display:grid;grid-template-columns:56px auto;column-gap:14px;height:440px}
+.tube-col{display:flex;flex-direction:column;align-items:center;height:100%}
+.tube{position:relative;width:30px;flex:1;background:var(--glass);border:3px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden}
+.fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,var(--mercury),var(--mercury-2));transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.bulb{width:56px;height:56px;margin-top:-6px;border-radius:50%;background:var(--mercury);border:3px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;position:relative}
+.scale{position:relative;height:calc(100% - 50px)}
+.tick{position:absolute;left:0;transform:translateY(50%);display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.tick::before{content:"";width:10px;height:2px;background:var(--line)}
+.tick.reached{color:var(--ink);font-weight:600}
+.tick.reached::before{background:var(--mercury)}
+.tick.goal{color:var(--gold);font-weight:700}
+.thermo-cap{text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){ .fill{transition:none} }
+.side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.big{display:flex;flex-direction:column;gap:2px}
+.raised{font-family:var(--display);font-weight:800;font-size:clamp(44px,8vw,68px);line-height:1}
+.of{color:var(--muted);font-size:16px}
+.bar-meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.stat{display:flex;flex-direction:column}
+.stat b{font-size:20px;font-family:var(--display);font-weight:500}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.done-pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--good);color:#fff;font-weight:600;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.log li:first-child{border-top:0}
+.who{min-width:0;overflow-wrap:anywhere}
+.who small{display:block;color:var(--muted);font-size:12px}
+.amt{font-weight:600}
+.empty{color:var(--muted)}
+.sources{display:flex;flex-direction:column;gap:8px}
+.src-row{display:grid;grid-template-columns:minmax(0,1fr) 3fr auto;gap:10px;align-items:center;font-size:13px}
+.src-track{height:8px;background:var(--glass);border-radius:4px;overflow:hidden}
+.src-track i{display:block;height:100%;background:var(--mercury-2)}
+.note{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!--
+  ============================================================
+  HOW TO UPDATE THIS PAGE
+  Option A (easiest): set SHEET_CSV_URL below to a Google Sheet
+    published as CSV. Columns: Date, From, Amount.
+    Then just edit the sheet. The site updates on its own.
+  Option B: leave SHEET_CSV_URL empty and add lines to ENTRIES.
+    Then re-upload this file.
+  ============================================================
+-->
+<script>
+const GOAL = 35000;
+const DEADLINE = "2027-05-01";     // trip date (YYYY-MM-DD)
+const SHEET_CSV_URL = "";          // paste your published Google Sheet CSV link here
+const ENTRIES = [
+  // { date: "2026-12-06", from: "Car wash", amount: 450 },
+];
+</script>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Class of 2027 · Senior Trip · May 2027</span>
+    <h1>Senior Trip Fund</h1>
+  </header>
+  <div class="main">
+    <section class="thermo" aria-label="Fundraising thermometer">
+      <div class="gauge">
+        <div class="tube-col"><div class="tube"><div class="fill" id="fill"></div></div><div class="bulb" id="bulb">0%</div></div>
+        <div class="scale" id="scale"></div>
+      </div>
+      <div class="thermo-cap" id="cap"></div>
+    </section>
+    <div class="side">
+      <div class="big">
+        <span class="raised num" id="raised">$0</span>
+        <span class="of num" id="of">raised of $35,000 goal</span>
+      </div>
+      <div class="bar-meta" id="stats"></div>
+      <section class="card" id="src-card" hidden>
+        <h2>By fundraiser</h2>
+        <div class="sources" id="sources"></div>
+      </section>
+      <section class="card">
+        <h2>Every deposit</h2>
+        <ul class="log" id="log"></ul>
+      </section>
+      <p class="note" id="updated"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const usd = n => '$' + Number(n).toLocaleString('en-US',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2});
+const usdK = n => n === 0 ? '$0' : '$' + (n/1000) + 'k';
+const parseDate = s => {
+  s = String(s||'').trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return new Date(+m[1], +m[2]-1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (m) return new Date(+m[3] < 100 ? 2000 + +m[3] : +m[3], +m[1]-1, +m[2]);
+  const d = new Date(s); return isNaN(d) ? null : d;
+};
+const fmtDate = d => d ? d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
+
+function parseCSV(text){
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function rowsToEntries(rows){
+  if (!rows.length) return [];
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const di = head.findIndex(h => h.startsWith('date'));
+  const fi = head.findIndex(h => h.startsWith('from') || h.startsWith('source') || h.startsWith('fundraiser'));
+  const ai = head.findIndex(h => h.startsWith('amount'));
+  return rows.slice(1).map(r => ({
+    date: di >= 0 ? r[di] : '', from: fi >= 0 ? r[fi] : '',
+    amount: parseFloat(String(ai >= 0 ? r[ai] : '').replace(/[$,\s]/g,''))
+  })).filter(e => e.amount > 0);
+}
+
+function render(entries){
+  const goal = GOAL;
+  const total = entries.reduce((s,e)=>s+(Number(e.amount)||0),0);
+  $('fill').style.height = Math.min(100, total/goal*100) + '%';
+  $('bulb').textContent = Math.floor(total/goal*100) + '%';
+  $('raised').textContent = usd(Math.round(total*100)/100);
+  $('of').textContent = 'raised of ' + usd(goal) + ' goal';
+
+  const scale = $('scale'); scale.textContent = '';
+  const step = 5000;
+  for (let v = 0; v <= goal; v += step){
+    const t = document.createElement('div');
+    t.className = 'tick' + (total >= v && v > 0 ? ' reached' : '') + (v === goal ? ' goal' : '');
+    t.style.bottom = (v/goal*100) + '%';
+    t.textContent = v === goal ? usdK(v) + ' goal' : usdK(v);
+    scale.appendChild(t);
+  }
+
+  const left = Math.max(0, goal - total);
+  const dl = parseDate(DEADLINE) || new Date(2027,4,1);
+  const days = Math.max(0, Math.ceil((dl - new Date())/86400000));
+  const weeks = Math.max(1, days/7);
+  const stats = $('stats'); stats.textContent = '';
+  const add = (b,s) => { const el = document.createElement('div'); el.className='stat';
+    const bb = document.createElement('b'); bb.className='num'; bb.textContent = b;
+    const ss = document.createElement('span'); ss.textContent = s; el.append(bb,ss); stats.appendChild(el); };
+  if (left === 0){
+    const p = document.createElement('span'); p.className='done-pill'; p.textContent='Goal reached'; stats.appendChild(p);
+    add(usd(Math.round((total-goal)*100)/100), 'over goal');
+  } else {
+    add(usd(Math.round(left*100)/100), 'still to raise');
+    add(String(days), 'days to the trip');
+    add(usd(Math.ceil(left/weeks)), 'needed per week');
+  }
+  $('cap').textContent = left === 0 ? 'We made it. Pack your bags.'
+    : total === 0 ? 'Fundraising is just getting started.'
+    : 'Next milestone: ' + usd(Math.min(goal, (Math.floor(total/step)+1)*step));
+
+  const by = {};
+  entries.forEach(e => { const k = String(e.from||'').trim() || 'Other'; by[k] = (by[k]||0) + (Number(e.amount)||0); });
+  const keys = Object.keys(by).sort((a,b)=>by[b]-by[a]);
+  $('src-card').hidden = keys.length < 2;
+  const srcEl = $('sources'); srcEl.textContent = '';
+  const max = keys.length ? by[keys[0]] : 1;
+  keys.forEach(k => {
+    const r = document.createElement('div'); r.className='src-row';
+    const n = document.createElement('span'); n.textContent = k;
+    const tr = document.createElement('div'); tr.className='src-track';
+    const i = document.createElement('i'); i.style.width = (by[k]/max*100)+'%'; tr.appendChild(i);
+    const v = document.createElement('span'); v.className='num'; v.textContent = usd(Math.round(by[k]*100)/100);
+    r.append(n,tr,v); srcEl.appendChild(r);
+  });
+
+  const log = $('log'); log.textContent = '';
+  const sorted = entries.map(e => ({...e, d: parseDate(e.date)}))
+    .sort((a,b) => (b.d ? b.d.getTime() : 0) - (a.d ? a.d.getTime() : 0));
+  if (!sorted.length){
+    const li = document.createElement('li'); li.className='empty'; li.style.display='block';
+    li.textContent = 'No money logged yet. Check back soon!'; log.appendChild(li);
+  }
+  sorted.forEach(e => {
+    const li = document.createElement('li');
+    const who = document.createElement('div'); who.className='who';
+    who.textContent = String(e.from||'').trim() || 'Other';
+    const sm = document.createElement('small'); sm.textContent = fmtDate(e.d); who.appendChild(sm);
+    const amt = document.createElement('span'); amt.className='amt num'; amt.textContent = usd(Number(e.amount));
+    li.append(who, amt); log.appendChild(li);
+  });
+}
+
+render(ENTRIES);
+if (SHEET_CSV_URL){
+  $('updated').textContent = 'Loading the latest numbers…';
+  fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { render(rowsToEntries(parseCSV(t))); $('updated').textContent = 'Numbers are live from the class fundraising sheet.'; })
+    .catch(() => { $('updated').textContent = 'Could not load the latest numbers. Showing the last saved totals.'; });
+}
+})();
+</script>
+</body>
+</html>
